@@ -11,7 +11,9 @@
     </header>
 
     <main>
-        
+        <p id="demo">A Paragraph.</p>
+        <button type="button" onclick="myFunction()">Try it</button>
+
         <div class="profile-container">
             <div class="profile-left">
                 <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
@@ -30,7 +32,6 @@
             </div>
         </div>
 
-        
         <div class="wrap-demo">
             <h2 class="wrap-title">flex-wrap: wrap</h2>
             <p>flex-wrap: wrap; specifies that the flex items will wrap if necessary:</p>
@@ -50,5 +51,11 @@
             <p>Try resizing the browser window!</p>
         </div>
     </main>
+
+    <script>
+        function myFunction() {
+            document.getElementById("demo").innerHTML = "Paragraph changed.";
+        }
+    </script>
 </body>
 </html>
