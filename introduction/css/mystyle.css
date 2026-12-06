@@ -1,137 +1,111 @@
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background-color: #fcf4f7;
-    color: #5c434b;
-    line-height: 1.6;
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Personal Profile - Ssel</title>
+    <link rel="stylesheet" href="css/mystyle.css?v=9">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body class="profile-page">
+    <header class="wine-header">
+        <nav class="wine-nav">
+            <a href="index.html" class="pill-link">← Archive Files</a>
+            <a href="#about" class="pill-link">About</a>
+            <a href="#projects" class="pill-link">Projects</a>
+            <a href="#flexbox" class="pill-link">Flexbox</a>
+            <button type="button" id="themeBtn" class="pill-btn" onclick="toggleTheme()">Dark Mode</button>
+        </nav>
+    </header>
 
-header {
-    background-color: #ebdbe0;
-    color: #7a5c65;
-    text-align: center;
-    padding: 2.5rem 0; 
-    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-}
+    <main class="wine-main">
+        <section id="about" class="wine-hero-card">
+            <div class="wine-photo-box">
+                <img src="profile.jpg" alt="Profile Picture" class="wine-avatar">
+            </div>
+            <div class="wine-bio-box">
+                <span class="wine-handle">@sselssel • Ssel</span>
+                <h1>Rassel Mendoza</h1>
+                <p>BS Computer Science (Computer Forensics) student at Asia Pacific College. Enjoy building web pages, exploring Linux and forensics, riding bikes, and shooting with digital cameras.</p>
+                <div class="wine-actions">
+                    <button type="button" class="wine-btn-dark" onclick="showGreeting()">Say Hi</button>
+                    <a href="index.html" class="wine-btn-light">Back to Files</a>
+                </div>
+                <p id="demo" class="wine-dom-text">Interactive DOM status ready.</p>
+            </div>
+        </section>
 
-header h1 {
-    margin: 0;
-    font-size: 2.2rem;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-}
+        <section class="wine-split-grid">
+            <div class="wine-panel-cream">
+                <h2>Profile Details</h2>
+                <ul class="wine-list">
+                    <li><strong>Education:</strong> Asia Pacific College</li>
+                    <li><strong>Course:</strong> BS Computer Science - Computer Forensics</li>
+                    <li><strong>IT Tools:</strong> VS Code, Linux, Java, Python, HTML/CSS/JS</li>
+                    <li><strong>Hobbies:</strong> Gaming, Cycling, Crafting, Digicams</li>
+                </ul>
+            </div>
 
-main {
-    max-width: 900px;
-    margin: 40px auto; 
-    padding: 40px;
-    background-color: #ffffff; 
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(220, 195, 205, 0.4); 
-}
+            <div class="wine-panel-burgundy">
+                <h2>Goal &amp; Focus</h2>
+                <p class="wine-goal-lead">Excel in Computer Science &amp; Cyber Forensics</p>
+                <div class="wine-stats-row">
+                    <div class="mini-stat">
+                        <strong>HTML/CSS</strong>
+                        <span>Flexbox &amp; RWD</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>JS DOM</strong>
+                        <span>Interactive UI</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>Git</strong>
+                        <span>Branches &amp; Pages</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
+        <section id="projects" class="wine-panel-cream">
+            <h2>Projects &amp; Interests</h2>
+            <div class="wine-cards-row">
+                <div class="wine-subcard">
+                    <h3>Web Programming</h3>
+                    <p>Responsive layouts, multi-page navigation, and DOM scripting.</p>
+                </div>
+                <div class="wine-subcard">
+                    <h3>Computer Forensics</h3>
+                    <p>Linux workflows, security fundamentals, and investigation basics.</p>
+                </div>
+                <div class="wine-subcard">
+                    <h3>Hardware &amp; Gear</h3>
+                    <p>Arduino circuits, mountain biking, and compact digital cameras.</p>
+                </div>
+            </div>
+        </section>
 
-.profile-container {
-    display: flex;
-    align-items: center;
-    gap: 40px;
-    margin-bottom: 50px; 
-}
+        <section id="flexbox" class="wine-panel-cream">
+            <h2>flex-wrap: wrap</h2>
+            <p class="wine-subtext">Resize the window to see the cards wrap smoothly:</p>
+            <div class="flex-container">
+                <div>01 — HTML</div>
+                <div>02 — CSS</div>
+                <div>03 — Flexbox</div>
+                <div>04 — JS DOM</div>
+                <div>05 — Git</div>
+                <div>06 — Pages</div>
+            </div>
+        </section>
+    </main>
 
-.profile-left {
-    flex: 1;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
+    <script>
+        function showGreeting() {
+            document.getElementById("demo").innerHTML = "Welcome to Ssel's second page!";
+        }
 
-.profile-pic {
-    width: 220px; 
-    height: 220px;
-    border-radius: 50%;
-    border: 5px solid #ebdbe0;
-    box-shadow: 0 5px 15px rgba(220, 195, 205, 0.5);
-    object-fit: cover;
-}
-
-h2 {
-    color: #9c7885; 
-    margin-top: 20px;
-    margin-bottom: 0;
-    font-size: 1.8rem;
-}
-
-.profile-right {
-    flex: 2;
-}
-
-.info-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 15px; 
-}
-
-.info-list li {
-    background-color: #fcf4f7;
-    padding: 15px 20px;
-    border-radius: 10px; 
-    border-left: 5px solid #d4b4c0; 
-    display: flex;
-    align-items: center;
-    font-size: 0.95rem;
-}
-
-.info-list strong {
-    color: #7a5c65; 
-    min-width: 120px;
-    text-transform: uppercase;
-    font-size: 0.85rem;
-    letter-spacing: 0.5px;
-}
-
-
-.wrap-demo {
-    width: 100%;
-    border-top: 2px dashed #ebdbe0;
-    padding-top: 30px;
-}
-
-h2.wrap-title {
-    color: black;
-    text-align: left;
-    border-bottom: none;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 24px;
-    margin-bottom: 10px;
-    margin-top: 0;
-}
-
-.wrap-demo p {
-    color: black;
-    margin-bottom: 10px;
-    font-family: "Times New Roman", Times, serif;
-}
-
-
-.flex-container {
-    display: flex;
-    flex-wrap: wrap;
-    background-color: DodgerBlue;
-    padding: 10px;
-}
-
-
-.flex-container > div {
-    background-color: #f1f1f1;
-    width: 80px;
-    margin: 10px;
-    text-align: center;
-    line-height: 50px;
-    font-size: 20px;
-    color: black;
-}
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+            const btn = document.getElementById("themeBtn");
+            btn.textContent = document.body.classList.contains("dark-mode") ? "Light Mode" : "Dark Mode";
+        }
+    </script>
+</body>
+</html>
