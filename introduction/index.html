@@ -1,40 +1,82 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
     <title>Personal Profile - Ssel</title>
-    <link rel="stylesheet" href="css/mystyle.css?v=6">
+    <link rel="stylesheet" href="css/mystyle.css?v=7">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
-    <header>
+    <nav class="navbar">
+        <span class="nav-brand">Ssel.dev</span>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#flexbox">Flexbox Demo</a>
+            <button type="button" id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+        </div>
+    </nav>
+
+    <header class="hero">
         <h1>Personal Profile</h1>
+        <p class="subtitle">BS Computer Science - Computer Forensics | Asia Pacific College</p>
     </header>
 
     <main>
-        <p id="demo">A Paragraph.</p>
-        <button type="button" onclick="myFunction()">Try it</button>
+      
+        <section class="dom-banner card">
+            <div>
+                <span class="badge">JavaScript DOM</span>
+                <p id="demo">Click the button to test interactive DOM updates.</p>
+            </div>
+            <div class="dom-buttons">
+                <button type="button" class="btn-primary" onclick="myFunction()">Try it</button>
+                <button type="button" class="btn-secondary" onclick="showGreeting()">Say Hi</button>
+            </div>
+        </section>
 
-        <div class="profile-container">
+      
+        <section id="about" class="profile-container card">
             <div class="profile-left">
                 <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
                 <h2>About Me</h2>
+                <p class="nickname">Nickname: <strong>Ssel</strong></p>
             </div>
             
             <div class="profile-right">
                 <ul class="info-list">
                     <li><strong>Name:</strong> Rassel Mendoza</li>
                     <li><strong>Education:</strong> Asia Pacific College</li>
-                    <li><strong>Course:</strong> BS Computer Science</li>
-                    <li><strong>IT Experience:</strong> VS Code, Linux, Java, Web Programming</li>
-                    <li><strong>Hobbies:</strong> Gaming, Biking, Crafting</li>
+                    <li><strong>Course:</strong> BS Computer Science (Computer Forensics)</li>
+                    <li><strong>IT Experience:</strong> VS Code, Linux, Java, Python, HTML/CSS/JS</li>
+                    <li><strong>Hobbies:</strong> Gaming, Cycling, Crafting, Digital Cameras</li>
                     <li><strong>Dream:</strong> Excel in computer science and cyber forensics</li>
                 </ul>
             </div>
-        </div>
+        </section>
 
-        <div class="wrap-demo">
+        <!-- Projects & Interests Showcase -->
+        <section id="projects" class="card">
+            <h2 class="section-title">Featured Projects &amp; Interests</h2>
+            <div class="projects-grid">
+                <div class="project-item">
+                    <h3>Web Programming</h3>
+                    <p>Building responsive web pages using HTML5, CSS Flexbox, Bootstrap 5, and JavaScript DOM.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Computer Forensics</h3>
+                    <p>Exploring Linux environments, system security, and digital investigation tools.</p>
+                </div>
+                <div class="project-item">
+                    <h3>Hardware &amp; Tech</h3>
+                    <p>Tinkering with Arduino breadboard circuits, coding in Java/Python, and vintage digicams.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Flexbox Demo Section -->
+        <section id="flexbox" class="wrap-demo card">
             <h2 class="wrap-title">flex-wrap: wrap</h2>
-            <p>flex-wrap: wrap; specifies that the flex items will wrap if necessary:</p>
+            <p><code>flex-wrap: wrap;</code> specifies that the flex items will wrap if necessary:</p>
             
             <div class="flex-container">
                 <div>1</div>
@@ -48,13 +90,27 @@
                 <div>9</div>
             </div>
             
-            <p>Try resizing the browser window!</p>
-        </div>
+            <p class="hint">Try resizing the browser window!</p>
+        </section>
     </main>
+
+    <footer>
+        <p>&copy; 2026 Rassel "Ssel" Mendoza &bull; Web Programming</p>
+    </footer>
 
     <script>
         function myFunction() {
             document.getElementById("demo").innerHTML = "Paragraph changed.";
+        }
+
+        function showGreeting() {
+            document.getElementById("demo").innerHTML = "Welcome to Ssel's customized profile website!";
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle("dark-mode");
+            const btn = document.getElementById("themeBtn");
+            btn.textContent = document.body.classList.contains("dark-mode") ? "Light Mode" : "Dark Mode";
         }
     </script>
 </body>
