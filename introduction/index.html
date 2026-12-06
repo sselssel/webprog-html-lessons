@@ -1,53 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Personal Profile - Ssel</title>
-    <link rel="stylesheet" href="css/mystyle.css?v=5">
+    <title>Archive Files - Ssel</title>
+    <link rel="stylesheet" href="css/mystyle.css?v=9">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
-    <header>
-        <h1>Personal Profile</h1>
-    </header>
-
-    <main>
-        
-        <div class="profile-container">
-            <div class="profile-left">
-                <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
-                <h2>About Me</h2>
-            </div>
-            
-            <div class="profile-right">
-                <ul class="info-list">
-                    <li><strong>Name:</strong> Rassel Mendoza</li>
-                    <li><strong>Education:</strong> Asia Pacific College</li>
-                    <li><strong>Course:</strong> BS Computer Science</li>
-                    <li><strong>IT Experience:</strong> VS Code, Linux, Java, Web Programming</li>
-                    <li><strong>Hobbies:</strong> Gaming, Biking, Crafting</li>
-                    <li><strong>Dream:</strong> Excel in computer science and cyber forensics</li>
-                </ul>
-            </div>
+<body class="archive-page">
+    <div class="archive-topbar">
+        <span class="archive-tag">ARCHIVE LOG // SSEL.DEV</span>
+        <div class="dom-inline">
+            <span id="demo">FILE SYSTEM READY</span>
+            <button type="button" class="tab-btn" onclick="myFunction()">Try it</button>
+            <a href="profile.html" class="open-file-btn">OPEN SECOND PAGE</a>
         </div>
+    </div>
 
-        
-        <div class="wrap-demo">
-            <h2 class="wrap-title">flex-wrap: wrap</h2>
-            <p>flex-wrap: wrap; specifies that the flex items will wrap if necessary:</p>
-            
-            <div class="flex-container">
-                <div>1</div>
-                <div>2</div>
-                <div>3</div>
-                <div>4</div>
-                <div>5</div>
-                <div>6</div>
-                <div>7</div>
-                <div>8</div>
-                <div>9</div>
-            </div>
-            
-            <p>Try resizing the browser window!</p>
-        </div>
+    <main class="folder-rack">
+        <a href="profile.html" class="file-tab tab-olive">
+            <span class="tab-code">FILE_01 // PROFILE</span>
+            <span class="tab-title">PERSONAL PROFILE</span>
+            <span class="tab-sub">Rassel Mendoza • APC BSCS</span>
+        </a>
+
+        <a href="profile.html#about" class="file-tab tab-cream">
+            <span class="tab-code">FILE_02 // BIO</span>
+            <span class="tab-title">ABOUT &amp; SKILLS</span>
+            <span class="tab-sub">Forensics • Linux • Web Dev</span>
+        </a>
+
+        <a href="profile.html#projects" class="file-tab tab-slate">
+            <span class="tab-code">FILE_03 // WORK</span>
+            <span class="tab-title">PROJECTS &amp; HOBBIES</span>
+            <span class="tab-sub">Arduino • Digicams • Cycling</span>
+        </a>
+
+        <a href="profile.html#flexbox" class="file-tab tab-burgundy">
+            <span class="tab-code">FILE_04 // LAYOUT</span>
+            <span class="tab-title">FLEX-WRAP DEMO</span>
+            <span class="tab-sub">Responsive CSS Flexbox</span>
+        </a>
     </main>
+
+    <script>
+        function myFunction() {
+            document.getElementById("demo").innerHTML = "Paragraph changed.";
+        }
+    </script>
 </body>
 </html>
