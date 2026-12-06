@@ -56,7 +56,7 @@ body {
     cursor: pointer;
 }
 
-/* Header */
+
 .hero {
     background: linear-gradient(135deg, #ead7dc, #dfc2ca);
     text-align: center;
@@ -77,7 +77,7 @@ body {
     font-size: 0.95rem;
 }
 
-/* Main Layout */
+
 main {
     max-width: 920px;
     margin: 28px auto;
@@ -95,7 +95,7 @@ main {
     border: 1px solid #f0e1e5;
 }
 
-/* DOM Interactive Banner */
+
 .dom-banner {
     display: flex;
     justify-content: space-between;
@@ -138,7 +138,7 @@ main {
     color: #7c4d5b;
 }
 
-/* Profile Section */
+
 .profile-container {
     display: flex;
     align-items: center;
@@ -193,7 +193,7 @@ main {
     margin-right: 6px;
 }
 
-/* Projects Grid */
+
 .section-title, .wrap-title {
     color: #7c4d5b;
     margin-bottom: 14px;
@@ -219,7 +219,7 @@ main {
     font-size: 1.05rem;
 }
 
-/* Flexbox Demo */
+
 .flex-container {
     display: flex;
     flex-wrap: wrap;
@@ -253,7 +253,7 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Dark Mode Toggle */
+
 body.dark-mode {
     background-color: #181416;
     color: #f2e9ec;
