@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <title>Personal Profile - Ssel</title>
-    <link rel="stylesheet" href="css/mystyle.css?v=7">
+    <link rel="stylesheet" href="css/mystyle.css?v=8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 <body>
@@ -12,7 +12,7 @@
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#flexbox">Flexbox Demo</a>
-            <button type="button" id="themeBtn" onclick="toggleTheme()">Dark Mode</button>
+            <button type="button" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
         </div>
     </nav>
 
@@ -22,7 +22,6 @@
     </header>
 
     <main>
-      
         <section class="dom-banner card">
             <div>
                 <span class="badge">JavaScript DOM</span>
@@ -34,7 +33,6 @@
             </div>
         </section>
 
-      
         <section id="about" class="profile-container card">
             <div class="profile-left">
                 <img src="profile.jpg" alt="Profile Picture" class="profile-pic">
@@ -54,9 +52,9 @@
             </div>
         </section>
 
-        <!-- Projects & Interests Showcase -->
         <section id="projects" class="card">
             <h2 class="section-title">Featured Projects &amp; Interests</h2>
+            <p class="section-desc">A quick look at what I build and explore outside class.</p>
             <div class="projects-grid">
                 <div class="project-item">
                     <h3>Web Programming</h3>
@@ -73,24 +71,23 @@
             </div>
         </section>
 
-        <!-- Flexbox Demo Section -->
         <section id="flexbox" class="wrap-demo card">
             <h2 class="wrap-title">flex-wrap: wrap</h2>
-            <p><code>flex-wrap: wrap;</code> specifies that the flex items will wrap if necessary:</p>
+            <p class="section-desc"><code>flex-wrap: wrap;</code> lets cards wrap naturally onto new rows as the screen gets narrower:</p>
             
             <div class="flex-container">
-                <div>1</div>
-                <div>2</div>
-                <div>3</div>
-                <div>4</div>
-                <div>5</div>
-                <div>6</div>
-                <div>7</div>
-                <div>8</div>
-                <div>9</div>
+                <div>Item 01 — HTML5</div>
+                <div>Item 02 — CSS3</div>
+                <div>Item 03 — Flexbox</div>
+                <div>Item 04 — DOM</div>
+                <div>Item 05 — Git</div>
+                <div>Item 06 — GitHub</div>
+                <div>Item 07 — Linux</div>
+                <div>Item 08 — Java</div>
+                <div>Item 09 — Forensics</div>
             </div>
             
-            <p class="hint">Try resizing the browser window!</p>
+            <p class="hint">Try resizing your browser window to watch the items wrap.</p>
         </section>
     </main>
 
