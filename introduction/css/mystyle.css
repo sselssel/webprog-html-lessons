@@ -22,7 +22,7 @@ body.combo-page {
 }
 
 .folder-sidebar {
-    flex: 0 0 230px;
+    flex: 0 0 220px;
     background-color: #1c1e1a;
     display: flex;
     flex-direction: column;
@@ -84,10 +84,12 @@ body.combo-page {
 
 .wine-workspace {
     flex: 1 1 540px;
+    min-width: 0;
     padding: 20px;
 }
 
 .wine-topbar {
+    width: 100%;
     max-width: 920px;
     margin: 0 auto 18px;
     background-color: #5a161b;
@@ -104,11 +106,13 @@ body.combo-page {
 .wine-brand {
     font-weight: 800;
     letter-spacing: 0.8px;
+    white-space: nowrap;
 }
 
 .wine-controls {
     display: flex;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .pill-btn {
@@ -120,9 +124,11 @@ body.combo-page {
     font-size: 0.82rem;
     font-weight: 700;
     cursor: pointer;
+    white-space: nowrap;
 }
 
 .wine-stack {
+    width: 100%;
     max-width: 920px;
     margin: 0 auto;
     display: flex;
