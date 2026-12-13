@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Profile — Ssel</title>
-    <link rel="stylesheet" href="css/mystyle.css?v=12">
-    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+    <link rel="stylesheet" href="css/mystyle.css?v=13">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body class="combo-page">
     <div id="app" class="combo-layout">
@@ -30,23 +30,16 @@
                 <strong>GUESTBOOK</strong>
                 <small>Vue.js Survey &amp; Notes</small>
             </a>
-            <a href="#resources" class="folder-card folder-taupe">
-                <span class="folder-code">FILE_05 //</span>
-                <strong>RESOURCES</strong>
-                <small>Credits &amp; References</small>
-            </a>
         </aside>
 
         <div id="top" class="wine-workspace">
             <header class="wine-topbar">
                 <a href="#top" class="wine-brand">Ssel.dev</a>
-                <nav class="wine-controls">
-                    <a href="#gallery" class="pill-link">Gallery</a>
-                    <a href="#guestbook" class="pill-link">Guestbook</a>
-                    <button type="button" class="pill-btn" @click="toggleTheme">
+                <div class="wine-controls">
+                    <button type="button" id="themeBtn" class="pill-btn" @click="toggleTheme">
                         {{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}
                     </button>
-                </nav>
+                </div>
             </header>
 
             <main class="wine-stack">
@@ -55,32 +48,32 @@
                     <div class="wine-info">
                         <span class="wine-tag">@sselssel • Ssel</span>
                         <h1>Rassel Mendoza</h1>
-                        <p>Second-year BS Computer Science (Computer Forensics) student at Asia Pacific College. Passionate about web programming, Linux systems, cycling, crafting, and vintage compact digital cameras.</p>
+                        <p>BS Computer Science (Computer Forensics) student at Asia Pacific College. Into web programming, Linux, cycling, and digital cameras.</p>
                         <div class="wine-btns">
-                            <a href="#projects" class="btn-wine">Explore Projects</a>
-                            <a href="#guestbook" class="btn-cream">Sign Guestbook</a>
+                            <a href="#projects" class="btn-wine">Projects</a>
+                            <a href="#guestbook" class="btn-cream">Guestbook</a>
                         </div>
                     </div>
                 </section>
 
-                <section class="wine-row" aria-label="Details and Goals">
+                <section class="wine-row">
                     <div class="wine-card wine-half">
-                        <h2>Profile Details</h2>
+                        <h2>Details</h2>
                         <ul class="detail-list">
                             <li><strong>School:</strong> Asia Pacific College</li>
-                            <li><strong>Program:</strong> BSCS — Computer Forensics</li>
-                            <li><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Vue.js, Java, Python, Linux</li>
-                            <li><strong>Interests:</strong> Digicams, Mountain Biking, Gaming, Crafting</li>
+                            <li><strong>Course:</strong> BSCS - Computer Forensics</li>
+                            <li><strong>Tools:</strong> VS Code, Linux, Java, HTML/CSS/JS, Vue.js</li>
+                            <li><strong>Hobbies:</strong> Gaming, Cycling, Crafting, Digicams</li>
                         </ul>
                     </div>
 
                     <div class="wine-card wine-dark-box">
-                        <h2>Current Focus</h2>
-                        <p class="goal-box">Building clean, secure, and user-friendly software while advancing in Cyber Forensics.</p>
+                        <h2>Goal</h2>
+                        <p class="goal-box">Excel in Computer Science &amp; Cyber Forensics</p>
                         <div class="stat-pills">
-                            <span>Web Dev</span>
+                            <span>HTML &amp; CSS</span>
                             <span>Vue.js</span>
-                            <span>Linux &amp; Git</span>
+                            <span>Git &amp; Pages</span>
                         </div>
                     </div>
                 </section>
@@ -88,18 +81,18 @@
                 <section id="projects" class="wine-card">
                     <h2>Projects &amp; Interests</h2>
                     <div class="subgrid">
-                        <article class="subbox">
-                            <h3>Personal Profile Website</h3>
-                            <p>Custom archive-themed portfolio built with semantic HTML, responsive Flexbox CSS, and Vue.js components.</p>
-                        </article>
-                        <article class="subbox">
-                            <h3>Computer Forensics &amp; Linux</h3>
-                            <p>Exploring Ubuntu and Kali Linux environments, network fundamentals, and digital investigation workflows.</p>
-                        </article>
-                        <article class="subbox">
-                            <h3>Digicams &amp; Hardware</h3>
-                            <p>Collecting and maintaining compact digital cameras alongside Arduino microcontrollers and cycling gear.</p>
-                        </article>
+                        <div class="subbox">
+                            <h3>Web Programming</h3>
+                            <p>Responsive pages, Flexbox layouts, and Vue.js components.</p>
+                        </div>
+                        <div class="subbox">
+                            <h3>Computer Forensics</h3>
+                            <p>Linux systems, security basics, and investigation tools.</p>
+                        </div>
+                        <div class="subbox">
+                            <h3>Hardware &amp; Gear</h3>
+                            <p>Arduino circuits, mountain biking, and digicams.</p>
+                        </div>
                     </div>
                 </section>
 
@@ -107,9 +100,9 @@
                     <div class="section-head">
                         <div>
                             <h2>Picture Gallery</h2>
-                            <p class="subtext">Filter photo presets by category or click any card to enlarge.</p>
+                            <p class="subtext">Filter photo presets or click any photo to preview:</p>
                         </div>
-                        <div class="filter-bar" role="group" aria-label="Gallery category filters">
+                        <div class="filter-bar">
                             <button
                                 v-for="cat in categories"
                                 :key="cat"
@@ -132,7 +125,6 @@
                         >
                             <img :src="photo.src" :alt="photo.title" :class="photo.filterClass">
                             <figcaption>
-                                <span class="badge">{{ photo.category }}</span>
                                 <strong>{{ photo.title }}</strong>
                                 <small>{{ photo.caption }}</small>
                             </figcaption>
@@ -141,99 +133,66 @@
                 </section>
 
                 <section id="guestbook" class="wine-card">
-                    <h2>Visitor Survey &amp; Guestbook</h2>
-                    <p class="subtext">Leave a quick rating or note—your message updates live below.</p>
+                    <h2>Survey &amp; Guestbook</h2>
+                    <p class="subtext">Rate the page and leave a short comment:</p>
 
                     <div class="guestbook-layout">
                         <form class="guestbook-form" @submit.prevent="submitEntry">
-                            <label for="visitorName">Your Name</label>
-                            <input
-                                id="visitorName"
-                                v-model.trim="form.name"
-                                type="text"
-                                placeholder="e.g., Alex"
-                                required
-                            >
+                            <label for="visitorName">Name</label>
+                            <input id="visitorName" v-model.trim="form.name" type="text" placeholder="Your name" required>
 
-                            <label for="favSection">Favorite Section</label>
+                            <label for="favSection">Favorite Part</label>
                             <select id="favSection" v-model="form.favorite">
-                                <option value="Archive Design & Colors">Archive Design &amp; Colors</option>
-                                <option value="Projects & Forensics">Projects &amp; Forensics</option>
-                                <option value="Vue.js Picture Gallery">Vue.js Picture Gallery</option>
-                                <option value="Dark Mode Toggle">Dark Mode Toggle</option>
+                                <option value="Design & Colors">Design &amp; Colors</option>
+                                <option value="Projects">Projects</option>
+                                <option value="Gallery">Gallery</option>
+                                <option value="Dark Mode">Dark Mode</option>
                             </select>
 
-                            <label for="siteRating">Design Rating (1–5)</label>
+                            <label for="siteRating">Rating (1–5)</label>
                             <select id="siteRating" v-model.number="form.rating">
-                                <option :value="5">5 — Great layout &amp; colors</option>
-                                <option :value="4">4 — Clean and easy to navigate</option>
-                                <option :value="3">3 — Good start</option>
-                                <option :value="2">2 — Needs minor tweaks</option>
-                                <option :value="1">1 — Needs major work</option>
+                                <option :value="5">5 — Great</option>
+                                <option :value="4">4 — Good</option>
+                                <option :value="3">3 — Okay</option>
+                                <option :value="2">2 — Needs work</option>
+                                <option :value="1">1 — Poor</option>
                             </select>
 
-                            <label for="visitorMessage">Comment / Feedback</label>
-                            <textarea
-                                id="visitorMessage"
-                                v-model.trim="form.message"
-                                rows="3"
-                                placeholder="Write a short message..."
-                                required
-                            ></textarea>
+                            <label for="visitorMessage">Comment</label>
+                            <textarea id="visitorMessage" v-model.trim="form.message" rows="3" placeholder="Write a comment..." required></textarea>
 
-                            <button type="submit" class="btn-wine">Post to Guestbook</button>
+                            <button type="submit" class="btn-wine">Post Comment</button>
                         </form>
 
                         <div class="guestbook-feed">
-                            <h3>Recent Entries ({{ entries.length }})</h3>
-                            <div v-if="entries.length === 0" class="empty-msg">
-                                No entries yet. Be the first to leave a note!
-                            </div>
-                            <article v-for="entry in entries" :key="entry.id" class="entry-card">
+                            <h3>Comments ({{ entries.length }})</h3>
+                            <div v-for="entry in entries" :key="entry.id" class="entry-card">
                                 <div class="entry-top">
                                     <strong>{{ entry.name }}</strong>
-                                    <span class="entry-rating">{{ entry.rating }}/5 ★</span>
+                                    <span class="entry-rating">{{ entry.rating }}/5</span>
                                 </div>
-                                <small class="entry-meta">Liked: {{ entry.favorite }} • {{ entry.date }}</small>
+                                <small class="entry-meta">{{ entry.favorite }} • {{ entry.date }}</small>
                                 <p>{{ entry.message }}</p>
-                            </article>
+                            </div>
                         </div>
                     </div>
                 </section>
 
-                <section id="resources" class="wine-card">
-                    <h2>Resource Documentation &amp; Credits</h2>
+                <section class="wine-card">
+                    <h2>Resources &amp; Credits</h2>
                     <ul class="detail-list">
-                        <li>
-                            <strong>Vue.js 3 (Official Documentation &amp; CDN):</strong> Used for reactive gallery filtering, lightbox preview, and the guestbook survey form —
-                            <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a>
-                        </li>
-                        <li>
-                            <strong>MDN Web Docs (Flexbox, CSS Filters &amp; LocalStorage):</strong> Referenced for responsive layout patterns, photo filter styles, and saving user theme/guestbook preferences —
-                            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a>
-                        </li>
-                        <li>
-                            <strong>W3C Markup &amp; CSS Validators:</strong> Used to validate HTML5 and CSS3 syntax compliance —
-                            <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">validator.w3.org</a>
-                        </li>
-                        <li>
-                            <strong>Images &amp; Photography:</strong> Personal profile portrait owned by Rassel Mendoza.
-                        </li>
-                        <li>
-                            <strong>AI Code Assistance:</strong> Google Gemini was consulted to structure the Vue.js components and refine responsive CSS styling.
-                        </li>
+                        <li><strong>Vue.js 3:</strong> <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a></li>
+                        <li><strong>MDN Web Docs:</strong> <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a></li>
+                        <li><strong>W3C Validators:</strong> <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">validator.w3.org</a></li>
+                        <li><strong>Photo &amp; AI Help:</strong> Profile photo by Rassel Mendoza; layout and Vue setup assisted by Gemini.</li>
                     </ul>
                 </section>
             </main>
-
-            <footer class="wine-footer">
-                <p>&copy; 2026 Rassel Mendoza (@sselssel) • WEBPROG Midterm Profile Website</p>
-            </footer>
         </div>
 
         <div v-if="activePhoto" class="lightbox-backdrop" @click.self="closeLightbox">
             <div class="lightbox-box">
-                <button type="button" class="lightbox-close" @click="closeLightbox" aria-label="Close preview">&times;</button>
+                <button type="button" class="lightbox-close" @click="closeLightbox" aria-label="Close">&times;</button>
                 <img :src="activePhoto.src" :alt="activePhoto.title" :class="activePhoto.filterClass">
                 <h3>{{ activePhoto.title }}</h3>
                 <p>{{ activePhoto.caption }}</p>
@@ -242,112 +201,125 @@
     </div>
 
     <script>
-        const { createApp } = Vue;
+        if (window.Vue) {
+            const { createApp } = Vue;
 
-        createApp({
-            data() {
-                return {
-                    isDarkMode: false,
-                    selectedCategory: "All",
-                    categories: ["All", "Original", "Vintage Film", "Monochrome"],
-                    activePhoto: null,
-                    photos: [
-                        {
-                            id: 1,
-                            title: "Original Portrait",
-                            category: "Original",
-                            src: "profile.jpg",
-                            filterClass: "filter-none",
-                            caption: "Standard color profile shot for Ssel.dev."
-                        },
-                        {
-                            id: 2,
-                            title: "Digicam Warm Tone",
-                            category: "Vintage Film",
-                            src: "profile.jpg",
-                            filterClass: "filter-vintage",
-                            caption: "Warm nostalgic tone inspired by compact digital cameras."
-                        },
-                        {
-                            id: 3,
-                            title: "Archive Noir",
-                            category: "Monochrome",
-                            src: "profile.jpg",
-                            filterClass: "filter-mono",
-                            caption: "High-contrast black-and-white archive preset."
-                        }
-                    ],
-                    form: {
-                        name: "",
-                        favorite: "Archive Design & Colors",
-                        rating: 5,
-                        message: ""
-                    },
-                    entries: [
-                        {
-                            id: 1,
-                            name: "Ssel (Author)",
-                            favorite: "Archive Design & Colors",
+            createApp({
+                data() {
+                    return {
+                        isDarkMode: false,
+                        selectedCategory: "All",
+                        categories: ["All", "Original", "Vintage", "Monochrome"],
+                        activePhoto: null,
+                        photos: [
+                            {
+                                id: 1,
+                                title: "Original",
+                                category: "Original",
+                                src: "profile.jpg",
+                                filterClass: "filter-none",
+                                caption: "Original profile photo."
+                            },
+                            {
+                                id: 2,
+                                title: "Vintage Tone",
+                                category: "Vintage",
+                                src: "profile.jpg",
+                                filterClass: "filter-vintage",
+                                caption: "Warm film-style preset."
+                            },
+                            {
+                                id: 3,
+                                title: "Monochrome",
+                                category: "Monochrome",
+                                src: "profile.jpg",
+                                filterClass: "filter-mono",
+                                caption: "Black and white preset."
+                            }
+                        ],
+                        form: {
+                            name: "",
+                            favorite: "Design & Colors",
                             rating: 5,
-                            date: "Dec 13, 2026",
-                            message: "Welcome to my midterm profile site! Feel free to test the gallery filters and leave feedback."
+                            message: ""
+                        },
+                        entries: [
+                            {
+                                id: 1,
+                                name: "Ssel",
+                                favorite: "Design & Colors",
+                                rating: 5,
+                                date: "Dec 13, 2026",
+                                message: "Welcome to my profile website!"
+                            }
+                        ]
+                    };
+                },
+                computed: {
+                    filteredPhotos() {
+                        if (this.selectedCategory === "All") {
+                            return this.photos;
                         }
-                    ]
-                };
-            },
-            computed: {
-                filteredPhotos() {
-                    if (this.selectedCategory === "All") {
-                        return this.photos;
+                        return this.photos.filter(p => p.category === this.selectedCategory);
                     }
-                    return this.photos.filter(photo => photo.category === this.selectedCategory);
-                }
-            },
-            mounted() {
-                const savedTheme = localStorage.getItem("ssel_dark_mode");
-                if (savedTheme === "true") {
-                    this.isDarkMode = true;
-                    document.body.classList.add("dark-mode");
-                }
-
-                const savedEntries = localStorage.getItem("ssel_guestbook");
-                if (savedEntries) {
-                    try {
-                        this.entries = JSON.parse(savedEntries);
-                    } catch (e) {
-                        localStorage.removeItem("ssel_guestbook");
+                },
+                mounted() {
+                    if (localStorage.getItem("ssel_dark_mode") === "true") {
+                        this.isDarkMode = true;
+                        document.body.classList.add("dark-mode");
+                    }
+                    const saved = localStorage.getItem("ssel_guestbook");
+                    if (saved) {
+                        try {
+                            this.entries = JSON.parse(saved);
+                        } catch (e) {
+                            localStorage.removeItem("ssel_guestbook");
+                        }
+                    }
+                    window.addEventListener("keydown", this.handleKeydown);
+                },
+                beforeUnmount() {
+                    window.removeEventListener("keydown", this.handleKeydown);
+                },
+                methods: {
+                    toggleTheme() {
+                        this.isDarkMode = !this.isDarkMode;
+                        document.body.classList.toggle("dark-mode", this.isDarkMode);
+                        localStorage.setItem("ssel_dark_mode", String(this.isDarkMode));
+                    },
+                    openLightbox(photo) {
+                        this.activePhoto = photo;
+                    },
+                    closeLightbox() {
+                        this.activePhoto = null;
+                    },
+                    handleKeydown(e) {
+                        if (e.key === "Escape" && this.activePhoto) {
+                            this.closeLightbox();
+                        }
+                    },
+                    submitEntry() {
+                        if (!this.form.name || !this.form.message) return;
+                        this.entries.unshift({
+                            id: Date.now(),
+                            name: this.form.name,
+                            favorite: this.form.favorite,
+                            rating: this.form.rating,
+                            date: "Dec 13, 2026",
+                            message: this.form.message
+                        });
+                        localStorage.setItem("ssel_guestbook", JSON.stringify(this.entries));
+                        this.form.name = "";
+                        this.form.message = "";
+                        this.form.rating = 5;
                     }
                 }
-            },
-            methods: {
-                toggleTheme() {
-                    this.isDarkMode = !this.isDarkMode;
-                    document.body.classList.toggle("dark-mode", this.isDarkMode);
-                    localStorage.setItem("ssel_dark_mode", String(this.isDarkMode));
-                },
-                openLightbox(photo) {
-                    this.activePhoto = photo;
-                },
-                closeLightbox() {
-                    this.activePhoto = null;
-                },
-                submitEntry() {
-                    if (!this.form.name || !this.form.message) return;
-
-                    const today = new Date().toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric"
-                    });
-
-                    this.entries.unshift({
-                        id: Date.now(),
-                        name: this.form.name,
-                        favorite: this.form.favorite,
-                        rating: this.form.rating,
-                        date: today,
-                        message: this.form.message
-                    });
-
-                    localStorage.setItem("ssel_guestbook", JSON.stringify(this.entries));
-                    this.
+            }).mount("#app");
+        } else {
+            document.getElementById("themeBtn").addEventListener("click", function () {
+                document.body.classList.toggle("dark-mode");
+            });
+        }
+    </script>
+</body>
+</html>
