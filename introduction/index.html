@@ -1,129 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Personal Profile - Ssel</title>
-    <link rel="stylesheet" href="css/mystyle.css?v=11">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile — Ssel</title>
+    <link rel="stylesheet" href="css/mystyle.css?v=12">
+   
+    <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 </head>
 <body class="combo-page">
-    <div class="combo-layout">
-        <aside class="folder-sidebar">
-            <a href="#top" class="folder-card folder-olive">
+    <div id="app" class="combo-layout">
+        
+        <aside class="folder-sidebar" aria-label="Section Navigation">
+            <a href="#about" class="folder-card folder-olive">
                 <span class="folder-code">FILE_01 //</span>
-                <strong>ARCHIVE LOG</strong>
-                <small>Ssel • BSCS Forensics</small>
-            </a>
-            <a href="#about" class="folder-card folder-cream">
-                <span class="folder-code">FILE_02 //</span>
                 <strong>PROFILE BIO</strong>
-                <small>About &amp; Details</small>
+                <small>Ssel • BSCS</small>
             </a>
-            <a href="#projects" class="folder-card folder-slate">
-                <span class="folder-code">FILE_03 //</span>
+            <a href="#projects" class="folder-card folder-cream">
+                <span class="folder-code">FILE_02 //</span>
                 <strong>PROJECTS</strong>
-                <small>Tech &amp; Hobbies</small>
+                <small>Tech &amp; Coursework</small>
             </a>
-            <a href="#flexbox" class="folder-card folder-wine">
+            <a href="#gallery" class="folder-card folder-slate">
+                <span class="folder-code">FILE_03 //</span>
+                <strong>GALLERY</strong>
+                <small>Vue.js Photo Archive</small>
+            </a>
+            <a href="#guestbook" class="folder-card folder-wine">
                 <span class="folder-code">FILE_04 //</span>
-                <strong>FLEX-WRAP</strong>
-                <small>Responsive Grid</small>
+                <strong>GUESTBOOK</strong>
+                <small>Vue.js Survey &amp; Notes</small>
+            </a>
+            <a href="#resources" class="folder-card folder-taupe">
+                <span class="folder-code">FILE_05 //</span>
+                <strong>RESOURCES</strong>
+                <small>Credits &amp; References</small>
             </a>
         </aside>
 
+        
         <div id="top" class="wine-workspace">
             <header class="wine-topbar">
-                <span class="wine-brand">Ssel.dev</span>
-                <div class="wine-controls">
-                    <button type="button" class="pill-btn" onclick="myFunction()">Try it</button>
-                    <button type="button" id="themeBtn" class="pill-btn" onclick="toggleTheme()">Dark Mode</button>
-                </div>
+                <a href="#top" class="wine-brand">Ssel.dev</a>
+                <nav class="wine-controls">
+                    <a href="#gallery" class="pill-link">Gallery</a>
+                    <a href="#guestbook" class="pill-link">Guestbook</a>
+                    <button type="button" class="pill-btn" @click="toggleTheme">
+                        {{ isDarkMode ? 'Light Mode' : 'Dark Mode' }}
+                    </button>
+                </nav>
             </header>
 
             <main class="wine-stack">
+                
                 <section id="about" class="wine-card wine-hero">
-                    <img src="profile.jpg" alt="Profile Picture" class="wine-pic">
+                    <img src="profile.jpg" alt="Portrait of Rassel Mendoza" class="wine-pic">
                     <div class="wine-info">
                         <span class="wine-tag">@sselssel • Ssel</span>
                         <h1>Rassel Mendoza</h1>
-                        <p>BS Computer Science (Computer Forensics) student at Asia Pacific College. Into web programming, Linux, cycling, and digital cameras.</p>
+                        <p>Second-year BS Computer Science student at Asia Pacific College. Passionate about web programming, Linux systems, cycling, crafting, and hotwheels</p>
                         <div class="wine-btns">
-                            <button type="button" class="btn-wine" onclick="showGreeting()">Say Hi</button>
-                            <a href="#projects" class="btn-cream">Projects</a>
+                            <a href="#projects" class="btn-wine">Explore Projects</a>
+                            <a href="#guestbook" class="btn-cream">Sign Guestbook</a>
                         </div>
-                        <p id="demo" class="dom-output">A Paragraph.</p>
                     </div>
                 </section>
 
-                <section class="wine-row">
+                
+                <section class="wine-row" aria-label="Details and Goals">
                     <div class="wine-card wine-half">
-                        <h2>Details</h2>
+                        <h2>Profile Details</h2>
                         <ul class="detail-list">
                             <li><strong>School:</strong> Asia Pacific College</li>
-                            <li><strong>Course:</strong> BSCS - Computer Forensics</li>
-                            <li><strong>Tools:</strong> VS Code, Linux, Java, HTML/CSS/JS</li>
-                            <li><strong>Hobbies:</strong> Gaming, Cycling, Crafting, Digicams</li>
+                            <li><strong>Program:</strong> BSCS — Computer Forensics</li>
+                            <li><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Vue.js, Java, Python, Linux</li>
+                            <li><strong>Interests:</strong> Cars,Biking, Gaming, Crafting</li>
                         </ul>
                     </div>
 
                     <div class="wine-card wine-dark-box">
-                        <h2>Goal</h2>
-                        <p class="goal-box">Excel in Computer Science &amp; Cyber Forensics</p>
+                        <h2>Current Focus</h2>
+                        <p class="goal-box">My goal is to graduate and have a stable job in my field</p>
                         <div class="stat-pills">
-                            <span>HTML &amp; CSS</span>
-                            <span>JS DOM</span>
-                            <span>Git &amp; Pages</span>
+                            <span>Web Dev</span>
+                            <span>Vue.js</span>
+                            <span>Linux &amp; Git</span>
                         </div>
                     </div>
                 </section>
 
+               
                 <section id="projects" class="wine-card">
                     <h2>Projects &amp; Interests</h2>
                     <div class="subgrid">
-                        <div class="subbox">
-                            <h3>Web Programming</h3>
-                            <p>Responsive pages, Flexbox layouts, and DOM interactions.</p>
+                        <article class="subbox">
+                            <h3>Personal Profile Website</h3>
+                            <p>Custom archive-themed portfolio built with semantic HTML, responsive Flexbox CSS, and Vue.js components.</p>
+                        </article>
+                        <article class="subbox">
+                            <h3>Computer Forensics &amp; Linux</h3>
+                            <p>Exploring Ubuntu and Kali Linux environments, network fundamentals, and digital investigation workflows.</p>
+                        </article>
+                        <article class="subbox">
+                            <h3>Digicams &amp; Hardware</h3>
+                            <p>Collecting and maintaining compact digital cameras alongside Arduino microcontrollers and cycling gear.</p>
+                        </article>
+                    </div>
+                </section>
+
+                
+                <section id="gallery" class="wine-card">
+                    <div class="section-head">
+                        <div>
+                            <h2>Picture Gallery</h2>
+                            <p class="subtext">Filter snapshots by category or click any card to enlarge.</p>
                         </div>
-                        <div class="subbox">
-                            <h3>Computer Forensics</h3>
-                            <p>Linux systems, security basics, and investigation tools.</p>
+                        <div class="filter-bar" role="group" aria-label="Gallery category filters">
+                            <button
+                                v-for="cat in categories"
+                                :key="cat"
+                                type="button"
+                                class="filter-btn"
+                                :class="{ active: selectedCategory === cat }"
+                                @click="selectedCategory = cat"
+                            >
+                                {{ cat }}
+                            </button>
                         </div>
-                        <div class="subbox">
-                            <h3>Hardware &amp; Gear</h3>
-                            <p>Arduino circuits, mountain biking, and digicams.</p>
+                    </div>
+
+                    <div class="gallery-grid">
+                        <figure
+                            v-for="photo in filteredPhotos"
+                            :key="photo.id"
+                            class="gallery-item"
+                            @click="openLightbox(photo)"
+                        >
+                            <img :src="photo.src" :alt="photo.title">
+                            <figcaption>
+                                <span class="badge">{{ photo.category }}</span>
+                                <strong>{{ photo.title }}</strong>
+                                <small>{{ photo.caption }}</small>
+                            </figcaption>
+                        </figure>
+                    </div>
+                </section>
+
+                
+                <section id="guestbook" class="wine-card">
+                    <h2>Visitor Survey &amp; Guestbook</h2>
+                    <p class="subtext">Leave a quick rating or note your message updates live below.</p>
+
+                    <div class="guestbook-layout">
+                        <form class="guestbook-form" @submit.prevent="submitEntry">
+                            <label for="visitorName">Your Name</label>
+                            <input
+                                id="visitorName"
+                                v-model.trim="form.name"
+                                type="text"
+                                placeholder="e.g., Rassel"
+                                required
+                            >
+
+                            <label for="favSection">Favorite Section</label>
+                            <select id="favSection" v-model="form.favorite">
+                                <option value="Archive Design & Colors">Archive Design &amp; Colors</option>
+                                <option value="Projects & Forensics">Projects &amp; Forensics</option>
+                                <option value="Vue.js Picture Gallery">Vue.js Picture Gallery</option>
+                                <option value="Dark Mode Toggle">Dark Mode Toggle</option>
+                            </select>
+
+                            <label for="siteRating">Design Rating (1–5)</label>
+                            <select id="siteRating" v-model.number="form.rating">
+                                <option :value="5">5 — Great layout &amp; colors</option>
+                                <option :value="4">4 — Clean and easy to navigate</option>
+                                <option :value="3">3 — Good start</option>
+                                <option :value="2">2 — Needs minor tweaks</option>
+                                <option :value="1">1 — Needs major work</option>
+                            </select>
+
+                            <label for="visitorMessage">Comment / Feedback</label>
+                            <textarea
+                                id="visitorMessage"
+                                v-model.trim="form.message"
+                                rows="3"
+                                placeholder="Write a short message..."
+                                required
+                            ></textarea>
+
+                            <button type="submit" class="btn-wine">Post to Guestbook</button>
+                        </form>
+
+                        <div class="guestbook-feed">
+                            <h3>Recent Entries ({{ entries.length }})</h3>
+                            <div v-if="entries.length === 0" class="empty-msg">
+                                No entries yet. Be the first to leave a note!
+                            </div>
+                            <article v-for="entry in entries" :key="entry.id" class="entry-card">
+                                <div class="entry-top">
+                                    <strong>{{ entry.name }}</strong>
+                                    <span class="entry-rating">{{ entry.rating }}/5 ★</span>
+                                </div>
+                                <small class="entry-meta">Liked: {{ entry.favorite }} • {{ entry.date }}</small>
+                                <p>{{ entry.message }}</p>
+                            </article>
                         </div>
                     </div>
                 </section>
 
-                <section id="flexbox" class="wine-card">
-                    <h2>flex-wrap: wrap</h2>
-                    <p class="subtext">Resize the window to see the items wrap:</p>
-                    <div class="flex-container">
-                        <div>01 — HTML</div>
-                        <div>02 — CSS</div>
-                        <div>03 — Flexbox</div>
-                        <div>04 — DOM</div>
-                        <div>05 — Git</div>
-                        <div>06 — Pages</div>
-                    </div>
+               
+                <section id="resources" class="wine-card">
+                    <h2>Resource Documentation &amp; Credits</h2>
+                    <ul class="detail-list">
+                        <li>
+                            <strong>Vue.js 3 (Official Documentation &amp; CDN):</strong> Used for reactive gallery filtering, lightbox preview, and the guestbook survey form —
+                            <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a>
+                        </li>
+                        <li>
+                            <strong>MDN Web Docs (Flexbox &amp; LocalStorage):</strong> Referenced for responsive layout patterns and saving user theme/guestbook preferences —
+                            <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a>
+                        </li>
+                        <li>
+                            <strong>W3C Markup &amp; CSS Validators:</strong> Used to validate HTML5 and CSS3 syntax compliance —
+                            <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">validator.w3.org</a>
+                        </li>
+                        <li>
+                            <strong>Images &amp; Photography:</strong> Personal profile portrait and gallery photos captured/owned by Rassel Mendoza (replace placeholder filenames with your own project images).
+                        </li>
+                        <li>
+                            <strong>AI Code Assistance:</strong> Google Gemini was consulted to structure the Vue.js components and refine responsive CSS styling.
+                        </li>
+                    </ul>
                 </section>
             </main>
+
+            <footer class="wine-footer">
+                <p>&copy; 2026 Rassel Mendoza (@sselssel) • WEBPROG Midterm Profile Website</p>
+            </footer>
+        </div>
+
+       
+        <div v-if="activePhoto" class="lightbox-backdrop" @click.self="closeLightbox">
+            <div class="lightbox-box">
+                <button type="button" class="lightbox-close" @click="closeLightbox" aria-label="Close preview">&times;</button>
+                <img :src="activePhoto.src" :alt="activePhoto.title">
+                <h3>{{ activePhoto.title }}</h3>
+                <p>{{ activePhoto.caption }}</p>
+            </div>
         </div>
     </div>
 
     <script>
-        function myFunction() {
-            document.getElementById("demo").innerHTML = "Paragraph changed.";
-        }
+        const { createApp } = Vue;
 
-        function showGreeting() {
-            document.getElementById("demo").innerHTML = "Welcome to Ssel's profile page!";
-        }
-
-        function toggleTheme() {
-            document.body.classList.toggle("dark-mode");
-            const btn = document.getElementById("themeBtn");
-            btn.textContent = document.body.classList.contains("dark-mode") ? "Light Mode" : "Dark Mode";
-        }
-    </script>
-</body>
-</html>
+        createApp({
+            data() {
+                return {
+                    isDarkMode: false,
+                    selectedCategory: "All",
+                    categories: ["All", "Digicams", "Cycling", "Campus & Tech"],
+                    activePhoto: null,
+                    
+                    photos: [
+                        {
+                            id: 1,
+                            title: "Compact Digicam Setup",
+                            category: "Digicams",
+                            src: "profile.jpg",
+                            caption: "Retro pocket digital camera photography and DIY gear care."
+                        },
+                        {
+                            id: 2,
+                            title: "City Ride Route",
+                            category: "Cycling",
+                            src: "profile.jpg",
+                            caption: "Weekend endurance ride on a 27.5 mountain bike."
+                        },
+                        {
+                            id: 3,
+                            title: "BSCS Forensics Workspace",
+                            category: "Campus & Tech",
+                            src: "profile.jpg",
+                            caption: "Coding and Linux lab setup for Asia Pacific College coursework."
+                        }
+                    ],
+                    form: {
+                        name: "",
+                        favorite: "Archive Design & Colors",
+                        rating: 5,
+                        message: ""
+                    },
+                    entries: [
+                        {
+                            id: 1,
+                            name: "Ssel (Author)",
+                            favorite: "Archive Design & Colors",
+                            rating: 5,
+                            date: "Dec 13, 2026",
+                            message: "Welcome to my midterm profile site! Feel free to test the gallery filters and leave feedback."
+                        }
+                    ]
+                };
+            },
+            computed: {
+                filteredPhotos() {
+                    if (this.selectedCategory === "All") {
+                        return this.photos;
+                    }
+                    return this.photos.filter(photo => photo.category === this.selectedCategory);
+                }
+            },
+            mounted() {
+                const savedTheme = localStorage.get
