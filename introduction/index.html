@@ -5,17 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Profile — Ssel</title>
     <link rel="stylesheet" href="css/mystyle.css?v=12">
-   
     <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
 </head>
 <body class="combo-page">
     <div id="app" class="combo-layout">
-        
         <aside class="folder-sidebar" aria-label="Section Navigation">
             <a href="#about" class="folder-card folder-olive">
                 <span class="folder-code">FILE_01 //</span>
                 <strong>PROFILE BIO</strong>
-                <small>Ssel • BSCS</small>
+                <small>Ssel • BSCS Forensics</small>
             </a>
             <a href="#projects" class="folder-card folder-cream">
                 <span class="folder-code">FILE_02 //</span>
@@ -39,7 +37,6 @@
             </a>
         </aside>
 
-        
         <div id="top" class="wine-workspace">
             <header class="wine-topbar">
                 <a href="#top" class="wine-brand">Ssel.dev</a>
@@ -53,13 +50,12 @@
             </header>
 
             <main class="wine-stack">
-                
                 <section id="about" class="wine-card wine-hero">
                     <img src="profile.jpg" alt="Portrait of Rassel Mendoza" class="wine-pic">
                     <div class="wine-info">
                         <span class="wine-tag">@sselssel • Ssel</span>
                         <h1>Rassel Mendoza</h1>
-                        <p>Second-year BS Computer Science student at Asia Pacific College. Passionate about web programming, Linux systems, cycling, crafting, and hotwheels</p>
+                        <p>Second-year BS Computer Science (Computer Forensics) student at Asia Pacific College. Passionate about web programming, Linux systems, cycling, crafting, and vintage compact digital cameras.</p>
                         <div class="wine-btns">
                             <a href="#projects" class="btn-wine">Explore Projects</a>
                             <a href="#guestbook" class="btn-cream">Sign Guestbook</a>
@@ -67,7 +63,6 @@
                     </div>
                 </section>
 
-                
                 <section class="wine-row" aria-label="Details and Goals">
                     <div class="wine-card wine-half">
                         <h2>Profile Details</h2>
@@ -75,13 +70,13 @@
                             <li><strong>School:</strong> Asia Pacific College</li>
                             <li><strong>Program:</strong> BSCS — Computer Forensics</li>
                             <li><strong>Tech Stack:</strong> HTML, CSS, JavaScript, Vue.js, Java, Python, Linux</li>
-                            <li><strong>Interests:</strong> Cars,Biking, Gaming, Crafting</li>
+                            <li><strong>Interests:</strong> Digicams, Mountain Biking, Gaming, Crafting</li>
                         </ul>
                     </div>
 
                     <div class="wine-card wine-dark-box">
                         <h2>Current Focus</h2>
-                        <p class="goal-box">My goal is to graduate and have a stable job in my field</p>
+                        <p class="goal-box">Building clean, secure, and user-friendly software while advancing in Cyber Forensics.</p>
                         <div class="stat-pills">
                             <span>Web Dev</span>
                             <span>Vue.js</span>
@@ -90,7 +85,6 @@
                     </div>
                 </section>
 
-               
                 <section id="projects" class="wine-card">
                     <h2>Projects &amp; Interests</h2>
                     <div class="subgrid">
@@ -109,12 +103,11 @@
                     </div>
                 </section>
 
-                
                 <section id="gallery" class="wine-card">
                     <div class="section-head">
                         <div>
                             <h2>Picture Gallery</h2>
-                            <p class="subtext">Filter snapshots by category or click any card to enlarge.</p>
+                            <p class="subtext">Filter photo presets by category or click any card to enlarge.</p>
                         </div>
                         <div class="filter-bar" role="group" aria-label="Gallery category filters">
                             <button
@@ -137,7 +130,7 @@
                             class="gallery-item"
                             @click="openLightbox(photo)"
                         >
-                            <img :src="photo.src" :alt="photo.title">
+                            <img :src="photo.src" :alt="photo.title" :class="photo.filterClass">
                             <figcaption>
                                 <span class="badge">{{ photo.category }}</span>
                                 <strong>{{ photo.title }}</strong>
@@ -147,10 +140,9 @@
                     </div>
                 </section>
 
-                
                 <section id="guestbook" class="wine-card">
                     <h2>Visitor Survey &amp; Guestbook</h2>
-                    <p class="subtext">Leave a quick rating or note your message updates live below.</p>
+                    <p class="subtext">Leave a quick rating or note—your message updates live below.</p>
 
                     <div class="guestbook-layout">
                         <form class="guestbook-form" @submit.prevent="submitEntry">
@@ -159,7 +151,7 @@
                                 id="visitorName"
                                 v-model.trim="form.name"
                                 type="text"
-                                placeholder="e.g., Rassel"
+                                placeholder="e.g., Alex"
                                 required
                             >
 
@@ -209,7 +201,6 @@
                     </div>
                 </section>
 
-               
                 <section id="resources" class="wine-card">
                     <h2>Resource Documentation &amp; Credits</h2>
                     <ul class="detail-list">
@@ -218,7 +209,7 @@
                             <a href="https://vuejs.org/" target="_blank" rel="noopener noreferrer">vuejs.org</a>
                         </li>
                         <li>
-                            <strong>MDN Web Docs (Flexbox &amp; LocalStorage):</strong> Referenced for responsive layout patterns and saving user theme/guestbook preferences —
+                            <strong>MDN Web Docs (Flexbox, CSS Filters &amp; LocalStorage):</strong> Referenced for responsive layout patterns, photo filter styles, and saving user theme/guestbook preferences —
                             <a href="https://developer.mozilla.org/" target="_blank" rel="noopener noreferrer">developer.mozilla.org</a>
                         </li>
                         <li>
@@ -226,7 +217,7 @@
                             <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">validator.w3.org</a>
                         </li>
                         <li>
-                            <strong>Images &amp; Photography:</strong> Personal profile portrait and gallery photos captured/owned by Rassel Mendoza (replace placeholder filenames with your own project images).
+                            <strong>Images &amp; Photography:</strong> Personal profile portrait owned by Rassel Mendoza.
                         </li>
                         <li>
                             <strong>AI Code Assistance:</strong> Google Gemini was consulted to structure the Vue.js components and refine responsive CSS styling.
@@ -240,11 +231,10 @@
             </footer>
         </div>
 
-       
         <div v-if="activePhoto" class="lightbox-backdrop" @click.self="closeLightbox">
             <div class="lightbox-box">
                 <button type="button" class="lightbox-close" @click="closeLightbox" aria-label="Close preview">&times;</button>
-                <img :src="activePhoto.src" :alt="activePhoto.title">
+                <img :src="activePhoto.src" :alt="activePhoto.title" :class="activePhoto.filterClass">
                 <h3>{{ activePhoto.title }}</h3>
                 <p>{{ activePhoto.caption }}</p>
             </div>
@@ -259,30 +249,32 @@
                 return {
                     isDarkMode: false,
                     selectedCategory: "All",
-                    categories: ["All", "Digicams", "Cycling", "Campus & Tech"],
+                    categories: ["All", "Original", "Vintage Film", "Monochrome"],
                     activePhoto: null,
-                    
                     photos: [
                         {
                             id: 1,
-                            title: "Compact Digicam Setup",
-                            category: "Digicams",
+                            title: "Original Portrait",
+                            category: "Original",
                             src: "profile.jpg",
-                            caption: "Retro pocket digital camera photography and DIY gear care."
+                            filterClass: "filter-none",
+                            caption: "Standard color profile shot for Ssel.dev."
                         },
                         {
                             id: 2,
-                            title: "City Ride Route",
-                            category: "Cycling",
+                            title: "Digicam Warm Tone",
+                            category: "Vintage Film",
                             src: "profile.jpg",
-                            caption: "Weekend endurance ride on a 27.5 mountain bike."
+                            filterClass: "filter-vintage",
+                            caption: "Warm nostalgic tone inspired by compact digital cameras."
                         },
                         {
                             id: 3,
-                            title: "BSCS Forensics Workspace",
-                            category: "Campus & Tech",
+                            title: "Archive Noir",
+                            category: "Monochrome",
                             src: "profile.jpg",
-                            caption: "Coding and Linux lab setup for Asia Pacific College coursework."
+                            filterClass: "filter-mono",
+                            caption: "High-contrast black-and-white archive preset."
                         }
                     ],
                     form: {
@@ -312,4 +304,50 @@
                 }
             },
             mounted() {
-                const savedTheme = localStorage.get
+                const savedTheme = localStorage.getItem("ssel_dark_mode");
+                if (savedTheme === "true") {
+                    this.isDarkMode = true;
+                    document.body.classList.add("dark-mode");
+                }
+
+                const savedEntries = localStorage.getItem("ssel_guestbook");
+                if (savedEntries) {
+                    try {
+                        this.entries = JSON.parse(savedEntries);
+                    } catch (e) {
+                        localStorage.removeItem("ssel_guestbook");
+                    }
+                }
+            },
+            methods: {
+                toggleTheme() {
+                    this.isDarkMode = !this.isDarkMode;
+                    document.body.classList.toggle("dark-mode", this.isDarkMode);
+                    localStorage.setItem("ssel_dark_mode", String(this.isDarkMode));
+                },
+                openLightbox(photo) {
+                    this.activePhoto = photo;
+                },
+                closeLightbox() {
+                    this.activePhoto = null;
+                },
+                submitEntry() {
+                    if (!this.form.name || !this.form.message) return;
+
+                    const today = new Date().toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric"
+                    });
+
+                    this.entries.unshift({
+                        id: Date.now(),
+                        name: this.form.name,
+                        favorite: this.form.favorite,
+                        rating: this.form.rating,
+                        date: today,
+                        message: this.form.message
+                    });
+
+                    localStorage.setItem("ssel_guestbook", JSON.stringify(this.entries));
+                    this.
