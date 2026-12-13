@@ -13,20 +13,18 @@ body.combo-page {
     background-color: #b79f87;
     color: #3a1418;
     min-height: 100vh;
-    line-height: 1.55;
 }
 
 a {
-    color: #63181e;
-    transition: color 0.15s ease, opacity 0.15s ease;
+    color: #5a161b;
 }
 
 a:visited {
-    color: #4a1015;
+    color: #3a1418;
 }
 
 a:hover {
-    color: #8f242d;
+    color: #872028;
 }
 
 a:active {
@@ -50,7 +48,7 @@ a:active {
 .folder-card:visited {
     flex: 1;
     text-decoration: none;
-    padding: 18px;
+    padding: 20px 18px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -59,7 +57,7 @@ a:active {
 }
 
 .folder-card:hover {
-    filter: brightness(1.08);
+    filter: brightness(1.07);
     transform: translateX(3px);
 }
 
@@ -91,13 +89,6 @@ a:active {
     color: #f8ecec;
 }
 
-.folder-taupe,
-.folder-taupe:visited,
-.folder-taupe:hover {
-    background-color: #7c6756;
-    color: #fbf6f0;
-}
-
 .folder-code {
     font-size: 0.72rem;
     letter-spacing: 1.5px;
@@ -106,14 +97,14 @@ a:active {
 }
 
 .folder-card strong {
-    font-size: 1.02rem;
-    letter-spacing: 0.8px;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
     margin: 4px 0 2px;
 }
 
 .folder-card small {
     font-size: 0.8rem;
-    opacity: 0.9;
+    opacity: 0.88;
 }
 
 .wine-workspace {
@@ -149,23 +140,8 @@ a:active {
 
 .wine-controls {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
-}
-
-.pill-link,
-.pill-link:visited {
-    color: #f5e6d8;
-    text-decoration: none;
-    font-size: 0.84rem;
-    font-weight: 600;
-    padding: 4px 8px;
-}
-
-.pill-link:hover {
-    text-decoration: underline;
-    color: #ffffff;
 }
 
 .pill-btn {
@@ -178,10 +154,6 @@ a:active {
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
-}
-
-.pill-btn:hover {
-    background-color: #f7ede0;
 }
 
 .wine-stack {
@@ -237,20 +209,21 @@ a:active {
 }
 
 .wine-info p {
-    font-size: 0.95rem;
+    font-size: 0.94rem;
+    line-height: 1.5;
 }
 
 .wine-btns {
     display: flex;
     gap: 10px;
-    margin-top: 14px;
+    margin-top: 12px;
     flex-wrap: wrap;
 }
 
 .btn-wine,
 .btn-cream {
     display: inline-block;
-    padding: 8px 16px;
+    padding: 7px 15px;
     border-radius: 10px;
     font-size: 0.86rem;
     font-weight: 700;
@@ -265,20 +238,10 @@ a:active {
     color: #f5e6d8;
 }
 
-.btn-wine:hover {
-    background-color: #741e25;
-    color: #ffffff;
-}
-
 .btn-cream,
 .btn-cream:visited {
     background-color: #f7ede0;
     color: #5a161b;
-}
-
-.btn-cream:hover {
-    background-color: #ffffff;
-    color: #4a1015;
 }
 
 .wine-row {
@@ -299,8 +262,8 @@ a:active {
 }
 
 .wine-card h2 {
-    font-size: 1.25rem;
-    margin-bottom: 10px;
+    font-size: 1.2rem;
+    margin-bottom: 12px;
     color: #4a1015;
 }
 
@@ -319,7 +282,7 @@ a:active {
     background-color: #f7ede0;
     border: 1px solid #cbb196;
     border-radius: 12px;
-    padding: 10px 14px;
+    padding: 9px 13px;
     font-size: 0.9rem;
 }
 
@@ -375,7 +338,7 @@ a:active {
 
 .subtext {
     font-size: 0.9rem;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .section-head {
@@ -417,22 +380,17 @@ a:active {
 }
 
 .gallery-item {
-    flex: 1 1 220px;
+    flex: 1 1 200px;
     background-color: #f7ede0;
-    border: 1.5px solid #cbb196;
+    border: 1px solid #cbb196;
     border-radius: 14px;
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.15s ease;
-}
-
-.gallery-item:hover {
-    transform: translateY(-3px);
 }
 
 .gallery-item img {
     width: 100%;
-    height: 165px;
+    height: 150px;
     object-fit: cover;
     display: block;
 }
@@ -442,7 +400,7 @@ a:active {
 }
 
 .filter-vintage {
-    filter: sepia(0.38) contrast(1.06) brightness(0.98);
+    filter: sepia(0.38) contrast(1.06);
 }
 
 .filter-mono {
@@ -454,16 +412,6 @@ a:active {
     display: flex;
     flex-direction: column;
     gap: 4px;
-}
-
-.gallery-item .badge {
-    align-self: flex-start;
-    background-color: #5a161b;
-    color: #f5e6d8;
-    font-size: 0.7rem;
-    font-weight: 700;
-    padding: 2px 8px;
-    border-radius: 999px;
 }
 
 .gallery-item strong {
@@ -486,7 +434,7 @@ a:active {
     background-color: #f7ede0;
     border: 1px solid #cbb196;
     border-radius: 14px;
-    padding: 16px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -503,7 +451,7 @@ a:active {
 .guestbook-form textarea {
     width: 100%;
     padding: 8px 10px;
-    border: 1.5px solid #cbb196;
+    border: 1px solid #cbb196;
     border-radius: 10px;
     font-family: inherit;
     font-size: 0.88rem;
@@ -534,7 +482,6 @@ a:active {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
 }
 
 .entry-rating {
@@ -560,12 +507,12 @@ a:active {
 .lightbox-backdrop {
     position: fixed;
     inset: 0;
-    background-color: rgba(20, 10, 12, 0.8);
+    background-color: rgba(20, 10, 12, 0.78);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    z-index: 1000;
+    z-index: 9999;
 }
 
 .lightbox-box {
@@ -573,15 +520,16 @@ a:active {
     background-color: #ead8c3;
     border: 3px solid #63181e;
     border-radius: 18px;
-    max-width: 520px;
+    max-width: 480px;
     width: 100%;
     padding: 18px;
     text-align: center;
+    color: #3a1418;
 }
 
 .lightbox-box img {
     width: 100%;
-    max-height: 340px;
+    max-height: 300px;
     object-fit: cover;
     border-radius: 12px;
     margin-bottom: 10px;
@@ -595,19 +543,12 @@ a:active {
     color: #f5e6d8;
     border: none;
     border-radius: 999px;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     font-size: 1.2rem;
+    line-height: 1;
     cursor: pointer;
-}
-
-.wine-footer {
-    max-width: 920px;
-    margin: 20px auto 0;
-    text-align: center;
-    font-size: 0.84rem;
-    font-weight: 600;
-    color: #3a1418;
+    z-index: 10000;
 }
 
 body.combo-page.dark-mode {
@@ -616,7 +557,7 @@ body.combo-page.dark-mode {
 }
 
 body.combo-page.dark-mode a {
-    color: #f6c8b6;
+    color: #f5d2c2;
 }
 
 body.combo-page.dark-mode .wine-card,
@@ -660,10 +601,6 @@ body.combo-page.dark-mode .guestbook-form textarea {
     color: #f5e6d8;
 }
 
-body.combo-page.dark-mode .wine-footer {
-    color: #d9c3b0;
-}
-
 @media (max-width: 768px) {
     .folder-sidebar {
         flex: 1 1 100%;
@@ -678,9 +615,5 @@ body.combo-page.dark-mode .wine-footer {
 
     .wine-workspace {
         padding: 14px;
-    }
-
-    .wine-topbar {
-        border-radius: 18px;
     }
 }
